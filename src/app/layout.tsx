@@ -12,19 +12,14 @@ const serif = localFont({
 	display: "swap",
 	src: [
 		{
-			path: "../../public/fonts/source-serif-4-regular.woff2",
+			path: "../../public/fonts/PPEditorialNew-Regular.woff2",
 			weight: "400",
 			style: "normal",
 		},
 		{
-			path: "../../public/fonts/source-serif-4-italic.woff2",
+			path: "../../public/fonts/PPEditorialNew-Italic.woff2",
 			weight: "400",
 			style: "italic",
-		},
-		{
-			path: "../../public/fonts/source-serif-4-regular.woff2",
-			weight: "500",
-			style: "normal",
 		},
 	],
 });
@@ -34,13 +29,8 @@ const mono = localFont({
 	display: "swap",
 	src: [
 		{
-			path: "../../public/fonts/geist-mono-regular.woff2",
+			path: "../../public/fonts/BerkeleyMonoTrial-Regular.woff2",
 			weight: "400",
-			style: "normal",
-		},
-		{
-			path: "../../public/fonts/geist-mono-medium.woff2",
-			weight: "500",
 			style: "normal",
 		},
 	],
