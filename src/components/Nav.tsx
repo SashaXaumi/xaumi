@@ -1,19 +1,26 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const items: { id: string; label: string }[] = [
 	{ id: "confabulating-mind", label: "Confabulating Mind" },
 	{ id: "conspiracy", label: "Conspiracy" },
 	{ id: "arion", label: "ARION" },
+	{ id: "notes", label: "Notes" },
 	{ id: "tools", label: "Tools" },
 	{ id: "about", label: "About" },
 ];
 
 export function Nav() {
+	const pathname = usePathname();
+	const isNotePage = pathname?.startsWith("/notes/") ?? false;
+
 	const [active, setActive] = useState<string | null>(null);
 
 	useEffect(() => {
+		if (isNotePage) return;
 		const sections = items
 			.map((i) => document.getElementById(i.id))
 			.filter((el): el is HTMLElement => el !== null);
@@ -33,7 +40,23 @@ export function Nav() {
 		);
 		for (const s of sections) observer.observe(s);
 		return () => observer.disconnect();
-	}, []);
+	}, [isNotePage]);
+
+	if (isNotePage) {
+		return (
+			<nav
+				aria-label="Back"
+				className="fixed top-6 right-6 z-30 hidden font-mono text-[13px] md:block"
+			>
+				<Link
+					href="/"
+					className="text-fg-quiet transition-colors duration-200 hover:text-uv-bright"
+				>
+					← Home
+				</Link>
+			</nav>
+		);
+	}
 
 	return (
 		<nav
