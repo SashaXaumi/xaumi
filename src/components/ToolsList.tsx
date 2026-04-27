@@ -48,7 +48,7 @@ export function ToolsList() {
 						<span className="text-fg-quiet">{t.year}</span>
 						<span
 							aria-hidden
-							className="text-fg-quiet transition-colors duration-200 group-hover:text-uv-bright"
+							className="inline-block text-fg-quiet transition-all duration-200 group-hover:-translate-y-px group-hover:translate-x-px group-hover:text-uv-bright"
 						>
 							↗
 						</span>

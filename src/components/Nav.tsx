@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
 const items: { id: string; label: string }[] = [
 	{ id: "confabulating-mind", label: "Confabulating Mind" },
 	{ id: "conspiracy", label: "Conspiracy" },
@@ -7,20 +11,52 @@ const items: { id: string; label: string }[] = [
 ];
 
 export function Nav() {
+	const [active, setActive] = useState<string | null>(null);
+
+	useEffect(() => {
+		const sections = items
+			.map((i) => document.getElementById(i.id))
+			.filter((el): el is HTMLElement => el !== null);
+		if (sections.length === 0) return;
+
+		const visible = new Set<string>();
+		const observer = new IntersectionObserver(
+			(entries) => {
+				for (const e of entries) {
+					if (e.isIntersecting) visible.add(e.target.id);
+					else visible.delete(e.target.id);
+				}
+				const first = items.find((i) => visible.has(i.id));
+				setActive(first?.id ?? null);
+			},
+			{ rootMargin: "-40% 0px -40% 0px", threshold: 0 },
+		);
+		for (const s of sections) observer.observe(s);
+		return () => observer.disconnect();
+	}, []);
+
 	return (
 		<nav
 			aria-label="Sections"
-			className="fixed top-6 right-6 z-30 hidden flex-col items-end gap-2 font-mono text-[13px] text-fg-quiet md:flex"
+			className="fixed top-6 right-6 z-30 hidden flex-col items-end gap-2 font-mono text-[13px] md:flex"
 		>
-			{items.map((item) => (
-				<a
-					key={item.id}
-					href={`#${item.id}`}
-					className="transition-colors duration-200 hover:text-uv-bright"
-				>
-					{item.label}
-				</a>
-			))}
+			{items.map((item) => {
+				const isActive = active === item.id;
+				return (
+					<a
+						key={item.id}
+						href={`#${item.id}`}
+						aria-current={isActive ? "true" : undefined}
+						className={`transition-colors duration-200 ${
+							isActive
+								? "text-uv-bright"
+								: "text-fg-quiet hover:text-fg"
+						}`}
+					>
+						{item.label}
+					</a>
+				);
+			})}
 		</nav>
 	);
 }
