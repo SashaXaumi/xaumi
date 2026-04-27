@@ -15,8 +15,6 @@ const essays: Record<string, React.ComponentType> = {
 	"on-the-alien-internet-dump": OnTheAlienInternetDump,
 };
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
 	return notes.map((n) => ({ slug: n.slug }));
 }
