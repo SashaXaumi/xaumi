@@ -1,26 +1,92 @@
 @import "tailwindcss";
 
 :root {
-	--background: #ffffff;
-	--foreground: #171717;
+	/* Color */
+	--bg: #0a0a0f;
+	--bg-warm: #0c0a12;
+	--fg: #ffffff;
+	--fg-quiet: #9a9aa8;
+	--fg-faint: #4a4a55;
+	--uv: #b026ff;
+	--uv-deep: #7a00cc;
+	--uv-bright: #d44cff;
+
+	/* Typography — concrete font stacks. The `--font-serif-loaded` and
+	   `--font-mono-loaded` variables are injected by next/font/local in
+	   layout.tsx and resolve to the hashed @font-face family names. */
+	--font-serif: var(--font-serif-loaded), "Editorial New", Georgia, "Times New Roman", serif;
+	--font-mono: var(--font-mono-loaded), "Berkeley Mono", "JetBrains Mono", ui-monospace, monospace;
+
+	/* Animation */
+	--bg-drift-duration: 480s;
+	--gradient-breathe-duration: 600s;
+	--scroll-progress: 0;
 }
 
 @theme inline {
-	--color-background: var(--background);
-	--color-foreground: var(--foreground);
-	--font-sans: var(--font-geist-sans);
-	--font-mono: var(--font-geist-mono);
+	--color-bg: var(--bg);
+	--color-bg-warm: var(--bg-warm);
+	--color-fg: var(--fg);
+	--color-fg-quiet: var(--fg-quiet);
+	--color-fg-faint: var(--fg-faint);
+	--color-uv: var(--uv);
+	--color-uv-deep: var(--uv-deep);
+	--color-uv-bright: var(--uv-bright);
+	--font-serif: var(--font-serif);
+	--font-mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-	:root {
-		--background: #0a0a0a;
-		--foreground: #ededed;
-	}
+html {
+	scroll-behavior: smooth;
+	background: var(--bg);
 }
 
 body {
-	background: var(--background);
-	color: var(--foreground);
-	font-family: Arial, Helvetica, sans-serif;
+	background: var(--bg);
+	color: var(--fg);
+	font-family: var(--font-serif);
+	font-feature-settings: "kern", "liga", "calt";
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	animation: bg-drift var(--bg-drift-duration) infinite alternate ease-in-out;
+}
+
+@keyframes bg-drift {
+	from {
+		background-color: var(--bg);
+	}
+	to {
+		background-color: var(--bg-warm);
+	}
+}
+
+@keyframes gradient-breathe {
+	0%,
+	100% {
+		opacity: 0.18;
+	}
+	50% {
+		opacity: 0.26;
+	}
+}
+
+::selection {
+	background: var(--uv-deep);
+	color: var(--fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	body {
+		animation: none;
+	}
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
 }
