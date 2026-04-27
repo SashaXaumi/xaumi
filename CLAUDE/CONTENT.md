@@ -36,7 +36,7 @@ Los Angeles, 2025–.
 
 **Title:** Confabulating Mind
 
-**Year/medium line:** `2025 — language model, pigment on canvas, browser-based interface`
+**Year/medium line:** `2025 — language model, pigment on canvas, chat interface`
 
 **Essay:**
 

@@ -6,7 +6,7 @@ export function ConfabulatingMind() {
 		<WorkSection
 			id="confabulating-mind"
 			title="Confabulating Mind"
-			meta="2025 — language model, pigment on canvas, browser-based interface"
+			meta="2025 — language model, pigment on canvas, chat interface"
 		>
 			<Essay />
 		</WorkSection>

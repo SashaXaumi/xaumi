@@ -178,7 +178,7 @@ The opening viewport should be roughly 60vh of empty space before the first work
 
 ### 4.2 Confabulating Mind
 
-Title: serif, 48–56px. Year/medium line in mono below: `2025 — language model, pigment on canvas, browser-based interface`.
+Title: serif, 48–56px. Year/medium line in mono below: `2025 — language model, pigment on canvas, chat interface`.
 
 Then the essay. Body in serif, max-width ~640px, left-aligned (not justified), generous line-height. Section breaks within the essay are typographic only (4em vertical space, possibly a centered `· · ·` or just empty space).
 
