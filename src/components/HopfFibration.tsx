@@ -17,7 +17,7 @@ const CONFIG = {
 	tubeRadialSegments: 6, // cross-section sides
 	cameraDistance: 4.2,
 	cameraFov: 45,
-	rotationsPerScroll: 2, // full W revolutions over the page's scroll range
+	rotationsPerScroll: -2, // full W revolutions over the page's scroll range; negative reverses direction
 	seed: 7,
 	// Skip-render fibers whose any point projects beyond this magnitude. Keeps
 	// near-singular fibers (those close to the projection pole) from filling the
