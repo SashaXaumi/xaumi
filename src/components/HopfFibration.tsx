@@ -289,11 +289,12 @@ export function HopfFibration() {
 		}
 
 		// --- Scroll → W angle -------------------------------------------------
-		let scrollY = window.scrollY;
-		const handleScroll = () => {
-			scrollY = window.scrollY;
-		};
-		window.addEventListener("scroll", handleScroll, { passive: true });
+		// We read window.scrollY directly in the rAF loop rather than caching
+		// it from a `scroll` event handler. iOS Safari throttles scroll events
+		// aggressively (sometimes deferring them until momentum-scroll ends),
+		// which would freeze the rotation during a finger drag if we relied on
+		// the event. Reading the live property each frame is one ~free
+		// property access and works identically across browsers.
 
 		// --- Resize -----------------------------------------------------------
 		const handleResize = () => {
@@ -320,7 +321,7 @@ export function HopfFibration() {
 				document.documentElement.scrollHeight - window.innerHeight,
 				1,
 			);
-			const progress = scrollY / docHeight;
+			const progress = window.scrollY / docHeight;
 			const wAngle = progress * Math.PI * 2 * CONFIG.rotationsPerScroll;
 
 			updateFibers(wAngle);
@@ -339,7 +340,6 @@ export function HopfFibration() {
 		// --- Cleanup ----------------------------------------------------------
 		return () => {
 			cancelAnimationFrame(raf);
-			window.removeEventListener("scroll", handleScroll);
 			window.removeEventListener("resize", handleResize);
 			for (const f of fibers) f.dispose();
 			material.dispose();
