@@ -28,7 +28,7 @@ const CONFIG = {
 	ambientColor: 0x0c1024,
 	directionalColor: 0xb0c0e0,
 	ambientIntensity: 0.35,
-	directionalIntensity: 1.1,
+	directionalIntensity: 0.55,
 };
 
 export function HopfFibration() {
