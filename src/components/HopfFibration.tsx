@@ -13,7 +13,7 @@ import {
 const CONFIG = {
 	fiberCount: 100,
 	pathSegments: 96, // points per fiber loop
-	tubeRadius: 0.04,
+	tubeRadius: 0.02,
 	tubeRadialSegments: 6, // cross-section sides
 	cameraDistance: 4.2,
 	cameraFov: 45,
@@ -102,6 +102,12 @@ export function HopfFibration() {
 			metalness: 0.15,
 		});
 
+		// Group holds all fibers, rotated 90° on Y so the Hopf "axis" reads
+		// horizontally rather than into the screen.
+		const fiberGroup = new THREE.Group();
+		fiberGroup.rotation.y = Math.PI / 2;
+		scene.add(fiberGroup);
+
 		const meshes: (THREE.Mesh | null)[] = new Array(CONFIG.fiberCount).fill(
 			null,
 		);
@@ -111,7 +117,7 @@ export function HopfFibration() {
 			mesh.receiveShadow = true;
 			mesh.frustumCulled = false;
 			meshes[i] = mesh;
-			scene.add(mesh);
+			fiberGroup.add(mesh);
 		}
 
 		// Reusable buffers for fiber path computation.
