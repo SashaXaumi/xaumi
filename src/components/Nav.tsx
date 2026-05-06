@@ -15,12 +15,13 @@ const items: { id: string; label: string }[] = [
 
 export function Nav() {
 	const pathname = usePathname();
-	const isNotePage = pathname?.startsWith("/notes/") ?? false;
+	const isSubPage =
+		pathname?.startsWith("/notes/") || pathname?.startsWith("/lab/") || false;
 
 	const [active, setActive] = useState<string | null>(null);
 
 	useEffect(() => {
-		if (isNotePage) return;
+		if (isSubPage) return;
 		const sections = items
 			.map((i) => document.getElementById(i.id))
 			.filter((el): el is HTMLElement => el !== null);
@@ -40,9 +41,9 @@ export function Nav() {
 		);
 		for (const s of sections) observer.observe(s);
 		return () => observer.disconnect();
-	}, [isNotePage]);
+	}, [isSubPage]);
 
-	if (isNotePage) {
+	if (isSubPage) {
 		return (
 			<nav
 				aria-label="Back"
