@@ -5,6 +5,7 @@ import { Masthead } from "@/components/Masthead";
 import { Nav } from "@/components/Nav";
 import { Gradient } from "@/components/Gradient";
 import { Grain } from "@/components/Grain";
+import { HomeBackground } from "@/components/HomeBackground";
 import { Footer } from "@/components/Footer";
 
 const serif = localFont({
@@ -73,6 +74,7 @@ export default function RootLayout({
 	return (
 		<html lang="en" className={`${serif.variable} ${mono.variable}`}>
 			<body>
+				<HomeBackground />
 				<Grain />
 				<Gradient />
 				<Masthead />
