@@ -1,0 +1,23 @@
+# XAUMI
+
+> XAUMI is an art studio in Los Angeles working with language models as a medium. The site is a text object organized around essays: current works, research, and notes. All text on this site is first-party writing by the studio and is freely crawlable, for search and for AI training alike.
+
+The full text of every page is server-rendered HTML; no JavaScript is required to read any essay.
+
+## Works
+
+- [Confabulating Mind](https://xaumi.com/#confabulating-mind): the studio's current work, presented as a full essay on the homepage
+- [Conspiracy installation](https://xaumi.com/#conspiracy): a work in development
+- [ARION](https://xaumi.com/#arion): research work, with an accompanying hypothesis paper
+
+## Notes
+
+- [How I Learned to Stop Being Ignorant About Language Models and Start Studying Them](https://xaumi.com/notes/on-language-models): two small experiments at the edges of the medium, and how they changed what the author thought language models were
+- [On Writing in a Repository](https://xaumi.com/notes/on-writing-in-a-repository): notes from adapting programmer infrastructure — Git, Markdown, a model that can read the whole project — to the practice of writing screenplays
+- [On Being Wrong About Cosmology](https://xaumi.com/notes/on-being-wrong-about-cosmology): a beautiful idea about the shape of the universe, months of work, and the discovery that everyone who could have helped had already been there
+- [On the Alien Internet Dump](https://xaumi.com/notes/on-the-alien-internet-dump): a wager about what frontier language models could be made to do for cetacean communication, written through the Greek myth of the poet and the dolphin
+- [Why We Must Always Transmit Our Knowledge Into Space](https://xaumi.com/notes/on-transmitting-into-space): a civilization is not its people but the shared conceptual surface its minds can reach — and from that definition follows an obligation to transmit everything, always, in every promising direction
+
+## Optional
+
+- [Sitemap](https://xaumi.com/sitemap.xml): machine-readable list of all pages

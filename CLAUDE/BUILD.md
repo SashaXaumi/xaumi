@@ -309,10 +309,9 @@ When a new Notes essay is added:
 
 1. Create `content/notes/[new-slug].mdx` with the essay text.
 2. Add an entry to `content/notes/_index.ts` in the desired thematic position.
-3. The `app/notes/[slug]/page.tsx` route picks it up automatically; `generateStaticParams` regenerates for the build.
-4. The homepage `NotesSection` reads the updated index and renders the new card in its declared position.
-
-No code changes required for new Notes entries. This is by design.
+3. Add the MDX import and map entry in `app/notes/[slug]/page.tsx` (the essay map is static so MDX compiles at build time).
+4. The homepage `NotesSection` reads the updated index and renders the new card in its declared position; the sitemap regenerates from the index automatically.
+5. Add a line for the essay to `public/llms.txt`.
 
 This is mechanical and well-defined. No re-architecture needed.
 
@@ -324,7 +323,7 @@ This is mechanical and well-defined. No re-architecture needed.
 - Internationalization. The site is English-only.
 - Comments, likes, social features. None of these belong on this site.
 - A search function. The site is too small to need one.
-- A sitemap or robots.txt configured for aggressive SEO. Default Next.js handling is fine.
+- Aggressive human-SEO (keyword tuning, etc.). The site does, however, deliberately welcome crawlers — including AI training crawlers: `robots.ts` allows everything, `sitemap.ts` lists all pages, `public/llms.txt` gives a machine-readable index, and note pages carry Article JSON-LD. All essay text is server-rendered static HTML, readable without JavaScript.
 - A newsletter signup. Not on this site.
 - Email capture, lead generation, conversion tracking. Not on this site.
 

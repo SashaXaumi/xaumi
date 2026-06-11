@@ -40,6 +40,14 @@ export const notes: Note[] = [
 		blurb:
 			"A wager about what frontier language models could be made to do for cetacean communication, written through the Greek myth of the poet and the dolphin.",
 	},
+	{
+		slug: "on-transmitting-into-space",
+		title: "Why We Must Always Transmit Our Knowledge Into Space",
+		year: "2026",
+		medium: "essay",
+		blurb:
+			"A civilization is not its people but the shared conceptual surface its minds can reach — and from that definition follows an obligation: transmit everything, always, in every promising direction.",
+	},
 ];
 
 export function getNote(slug: string): Note | undefined {

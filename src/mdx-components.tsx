@@ -7,6 +7,11 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
 				{children}
 			</p>
 		),
+		h2: ({ children }) => (
+			<h2 className="mt-[4em] mb-[1.5em] font-mono text-[13px] font-medium tracking-[0.1em] text-fg-quiet uppercase">
+				{children}
+			</h2>
+		),
 		hr: () => (
 			<div
 				role="separator"
