@@ -38,7 +38,7 @@ const mono = localFont({
 });
 
 const description =
-	"An art studio. Los Angeles. Confabulating Mind, ARION, and other work.";
+	"An art studio. Los Angeles. Confabulating Mind and other work.";
 
 export const metadata: Metadata = {
 	title: "XAUMI",

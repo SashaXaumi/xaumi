@@ -7,8 +7,6 @@ The full text of every page is server-rendered HTML; no JavaScript is required t
 ## Works
 
 - [Confabulating Mind](https://xaumi.com/#confabulating-mind): the studio's current work, presented as a full essay on the homepage
-- [Conspiracy installation](https://xaumi.com/#conspiracy): a work in development
-- [ARION](https://xaumi.com/#arion): research work, with an accompanying hypothesis paper
 
 ## Notes
 
