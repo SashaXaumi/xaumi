@@ -2,7 +2,6 @@ import { OpeningViewport } from "@/components/OpeningViewport";
 import { ConfabulatingMind } from "@/components/ConfabulatingMind";
 import { NotesSection } from "@/components/NotesSection";
 import { SectionBreak } from "@/components/SectionBreak";
-import { ToolsList } from "@/components/ToolsList";
 import { About } from "@/components/About";
 
 export default function Home() {
@@ -20,11 +19,6 @@ export default function Home() {
 				</div>
 
 				<div className="mt-[15vh]">
-					<SectionBreak id="tools" label="Tools" />
-					<ToolsList />
-				</div>
-
-				<div className="mt-[12vh]">
 					<SectionBreak id="about" label="About" />
 					<About />
 				</div>

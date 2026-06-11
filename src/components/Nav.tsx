@@ -7,7 +7,6 @@ import { useEffect, useState } from "react";
 const items: { id: string; label: string }[] = [
 	{ id: "confabulating-mind", label: "Confabulating Mind" },
 	{ id: "notes", label: "Notes" },
-	{ id: "tools", label: "Tools" },
 	{ id: "about", label: "About" },
 ];
 
