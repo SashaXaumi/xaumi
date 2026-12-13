@@ -5,17 +5,18 @@
 	--bg: #0a0a0f;
 	--bg-warm: #0c0a12;
 	--fg: #ffffff;
+	--fg-soft: #c9c9d6;
 	--fg-quiet: #9a9aa8;
 	--fg-faint: #4a4a55;
 	--uv: #b026ff;
 	--uv-deep: #7a00cc;
 	--uv-bright: #d44cff;
 
-	/* Typography — concrete font stacks. The `--font-serif-loaded` and
-	   `--font-mono-loaded` variables are injected by next/font/local in
-	   layout.tsx and resolve to the hashed @font-face family names. */
+	/* Typography — concrete font stacks. `--font-serif-loaded` is injected by next/font/local in
+	   layout.tsx; the sans and mono variables come from the `geist` package. */
 	--font-serif: var(--font-serif-loaded), "Editorial New", Georgia, "Times New Roman", serif;
-	--font-mono: var(--font-mono-loaded), "Berkeley Mono", "JetBrains Mono", ui-monospace, monospace;
+	--font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+	--font-mono: var(--font-geist-mono), "JetBrains Mono", ui-monospace, monospace;
 
 	/* Animation */
 	--bg-drift-duration: 480s;
@@ -27,17 +28,21 @@
 	--color-bg: var(--bg);
 	--color-bg-warm: var(--bg-warm);
 	--color-fg: var(--fg);
+	--color-fg-soft: var(--fg-soft);
 	--color-fg-quiet: var(--fg-quiet);
 	--color-fg-faint: var(--fg-faint);
 	--color-uv: var(--uv);
 	--color-uv-deep: var(--uv-deep);
 	--color-uv-bright: var(--uv-bright);
 	--font-serif: var(--font-serif);
+	--font-sans: var(--font-sans);
 	--font-mono: var(--font-mono);
 }
 
 html {
 	scroll-behavior: smooth;
+	scroll-padding-top: 5rem;
+	-webkit-text-size-adjust: 100%;
 	background: var(--bg);
 }
 

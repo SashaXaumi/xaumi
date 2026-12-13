@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "XAUMI — an art studio. Los Angeles.";
+export const alt = "XAUMI — video systems and machine learning. Los Angeles.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -37,10 +37,9 @@ export default async function Image() {
 						color: "#9A9AA8",
 						fontSize: 32,
 						marginTop: 32,
-						fontStyle: "italic",
 					}}
 				>
-					An art studio. Los Angeles.
+					Video systems and machine learning. Los Angeles.
 				</div>
 			</div>
 		),

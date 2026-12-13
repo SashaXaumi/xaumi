@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import { Masthead } from "@/components/Masthead";
-import { Nav } from "@/components/Nav";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
+import { Header } from "@/components/Header";
 import { Gradient } from "@/components/Gradient";
 import { Grain } from "@/components/Grain";
 import { HomeBackground } from "@/components/HomeBackground";
@@ -25,23 +26,11 @@ const serif = localFont({
 	],
 });
 
-const mono = localFont({
-	variable: "--font-mono-loaded",
-	display: "swap",
-	src: [
-		{
-			path: "../../public/fonts/BerkeleyMonoTrial-Regular.woff2",
-			weight: "400",
-			style: "normal",
-		},
-	],
-});
-
 const description =
-	"An art studio. Los Angeles. Confabulating Mind and other work.";
+	"XAUMI is an independent lab for video and machine learning in Los Angeles: image models, render pipelines, forensic watermarking and video delivery, with an art studio inside it.";
 
 export const metadata: Metadata = {
-	title: "XAUMI",
+	title: "XAUMI — Video systems and machine learning",
 	description,
 	metadataBase: new URL("https://xaumi.com"),
 	alternates: { canonical: "/" },
@@ -72,13 +61,12 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang="en" className={`${serif.variable} ${mono.variable}`}>
+		<html lang="en" className={`${serif.variable} ${GeistSans.variable} ${GeistMono.variable}`}>
 			<body>
 				<HomeBackground />
 				<Grain />
 				<Gradient />
-				<Masthead />
-				<Nav />
+				<Header />
 				<main className="relative z-10">{children}</main>
 				<Footer />
 			</body>

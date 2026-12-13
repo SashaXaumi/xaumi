@@ -1,5 +1,27 @@
 # XAUMI — Site Specification
 
+> **2026-12-13: the site is now the company site.** The home page (`/`) presents XAUMI as an
+> independent lab for video and machine learning; the art studio described in the rest of this
+> document lives unchanged at `/studio` (essays at `/notes/[slug]`). Sections 1 and 3 below describe
+> the studio page, not the home page.
+>
+> **Company home page** (`src/app/page.tsx`, copy and numbers in `src/content/practice.ts`):
+> hero with four headline numbers, Work (four lines: video models and render pipelines, forensic
+> watermarking, video platforms and delivery, systems built with AI agents), Studio teaser, About,
+> Contact. Header is one row at every width (no menu button). Type: PP Editorial New for headings,
+> Geist Sans for body, Geist Mono for labels (the Berkeley Mono trial font was removed).
+>
+> Rules for the company copy, decided by the owner:
+> - never name a client, its domains, titles or content; client work is "a subscription video platform";
+> - no link to, and no mention of, the separate watermarking company;
+> - no comparison with a named competitor; "the commercial pipeline it replaced" is the wording;
+> - the watermark is described only as far as `practice.ts` does (no carrier, no mechanism detail);
+> - GATE and its super-resolution model are shipped and in production; Nitrate AI (film restoration)
+>   is in development and must be labelled so;
+> - personal projects (mining, game tools, homelab) and anything about the family system that could
+>   identify a person or a school stay off the site;
+> - every number states what it was measured on.
+
 A studio site for XAUMI Media LLC, addressing an art-world audience first. Single page, dark, typographic, restrained. Built in Next.js.
 
 ---

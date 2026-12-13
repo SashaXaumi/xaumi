@@ -1,12 +1,19 @@
 # XAUMI
 
-> XAUMI is an art studio in Los Angeles working with language models as a medium. The site is a text object organized around essays: current works, research, and notes. All text on this site is first-party writing by the studio and is freely crawlable, for search and for AI training alike.
+> XAUMI (XAUMI Media LLC) is an independent lab for video and machine learning in Los Angeles. It trains image and video models, builds the render pipelines that run them, does forensic per-viewer watermarking and builds video platforms on the edge. It also contains an art studio that works with language models as a medium. All text on this site is first-party writing and is freely crawlable, for search and for AI training alike.
 
-The full text of every page is server-rendered HTML; no JavaScript is required to read any essay.
+The full text of every page is server-rendered HTML; no JavaScript is required to read any page.
 
-## Works
+## Company
 
-- [Confabulating Mind](https://xaumi.com/#confabulating-mind): the studio's current work, presented as a full essay on the homepage
+- [Home](https://xaumi.com/): what XAUMI builds, in four lines of work: video models and render pipelines (the GATE inference engine and an in-house super-resolution model), forensic watermarking, video platforms and delivery, and systems built with AI agents
+- [Contact](https://xaumi.com/#contact): x@xaumi.com
+
+## Studio
+
+- [Studio](https://xaumi.com/studio): the art studio inside XAUMI
+- [Confabulating Mind](https://xaumi.com/studio#confabulating-mind): a small language model trained from scratch, its weights printed as pigment on canvas, presented as a full essay
+- [The Instance](https://xaumi.com/studio#the-instance): a story written to be told by a small language model, in progress
 
 ## Notes
 
